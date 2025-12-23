@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #f8f9fc;
+            --accent-color: #2e59d9;
+            --success-color: #1cc88a;
+            --error-color: #e74a3b;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        .register-container {
+            max-width: 500px;
+            width: 100%;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--success-color);
+        }
+
+        .register-header {
+            color: #2e3a4d;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .register-icon {
+            background-color: var(--success-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a4f5a;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e0e3e9;
+            transition: all 0.3s;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--success-color);
+            box-shadow: 0 0 0 0.25rem rgba(28, 200, 138, 0.25);
+        }
+
+        .btn-register {
+            background-color: var(--success-color);
+            border: none;
+            padding: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-register:hover {
+            background-color: #17a673;
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            border: 1px solid #e0e3e9;
+            color: #5a5c69;
+            padding: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-login:hover {
+            background-color: var(--secondary-color);
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: var(--error-color);
+            border-color: #f5c6cb;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            color: #b7b9cc;
+        }
+
+        .input-with-icon {
+            padding-left: 2.5rem;
+        }
+
+        .password-requirements {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: -0.75rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="register-container">
+                <div class="register-header">
+                    <div class="register-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <h2>Создать новый аккаунт</h2>
+                    <p class="text-muted mt-2">Заполните форму для регистрации</p>
+                </div>
+
+                <form th:action="@{/register}" method="post">
+                    <div class="input-group">
+                        <i class="bi bi-person-fill input-icon"></i>
+                        <input type="text" id="name" name="name" class="form-control input-with-icon"
+                               placeholder="Придумайте имя пользователя" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="bi bi-lock-fill input-icon"></i>
+                        <input type="password" id="pass" name="pass" class="form-control input-with-icon"
+                               placeholder="Создайте надежный пароль" required>
+                    </div>
+                    <div class="password-requirements">
+                        Пароль должен содержать не менее 8 символов
+                    </div>
+
+                    <div class="input-group">
+                        <i class="bi bi-envelope-fill input-icon"></i>
+                        <input type="email" id="mail" name="mail" class="form-control input-with-icon"
+                               placeholder="Введите ваш email" required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-register">
+                            <i class="bi bi-person-check"></i> Зарегистрироваться
+                        </button>
+                        <a href="/" class="btn btn-login">
+                            <i class="bi bi-box-arrow-in-right"></i> Уже есть аккаунт? Войти
+                        </a>
+                    </div>
+                </form>
+
+                <div th:if="${error}" class="alert alert-error mt-4" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <span th:text="${error}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

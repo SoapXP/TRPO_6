@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container-section {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .table th {
+            background-color: #f1f5f9;
+        }
+        .btn-action {
+            margin-right: 5px;
+        }
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-4"><i class="bi bi-speedometer2"></i> Панель администратора</h1>
+        <p> Добро пожаловать "ADMIN". Здесь представлен инвентарь вагона</p>
+        <a href="/" class="btn btn-outline-danger logout-btn"><i class="bi bi-box-arrow-left"></i> Выйти</a>
+    </div>
+
+    <!-- Категории -->
+    <div class="container-section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title"><i class="bi bi-list-ul"></i> Категории</h2>
+            <a href="/add-section" class="btn btn-success"><i class="bi bi-plus-circle"></i> Добавить категорию</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Название категории</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="category : ${category}">
+                    <td th:text="${category.idCategory}"></td>
+                    <td th:text="${category.categoryName}"></td>
+                    <td class="text-end">
+                        <a th:href="@{/edit-category/{id}(id=${category.idCategory})}" class="btn btn-sm btn-primary btn-action">
+                            <i class="bi bi-pencil"></i> Изменить
+                        </a>
+                        <a th:href="@{/delete-category/{id}(id=${category.idCategory})}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Удалить
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Периферия -->
+    <div class="container-section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title"><i class="bi bi-keyboard"></i> Чайная утворь</h2>
+            <a href="/add-periphery" class="btn btn-success"><i class="bi bi-plus-circle"></i> Добавить предмет</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="teaitem : ${teaitem}">
+                    <td th:text="${teaitem.idTeaitems}"></td>
+                    <td th:text="${teaitem.teaitemName}"></td>
+                    <td class="text-end">
+                        <a th:href="@{/edit-teaitem/{id}(id=${teaitem.idTeaitems})}" class="btn btn-sm btn-primary btn-action">
+                            <i class="bi bi-pencil"></i> Изменить
+                        </a>
+                        <a th:href="@{/delete-teaitem/{id}(id=${teaitem.idTeaitems})}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Удалить
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

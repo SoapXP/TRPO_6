@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактирование оборудования</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #f8f9fc;
+      --accent-color: #2e59d9;
+      --warning-color: #f6c23e;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      background-image: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    }
+
+    .edit-container {
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem;
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--warning-color);
+    }
+
+    .edit-header {
+      color: #2c3e50;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #495057;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ced4da;
+      transition: all 0.3s;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--warning-color);
+      box-shadow: 0 0 0 0.25rem rgba(246, 194, 62, 0.25);
+    }
+
+    .btn-save {
+      background-color: var(--warning-color);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-right: 1rem;
+      color: #2c3e50;
+    }
+
+    .btn-save:hover {
+      background-color: #e0b236;
+      transform: translateY(-2px);
+      color: #1a1e24;
+    }
+
+    .btn-back {
+      border: 1px solid #ced4da;
+      color: #495057;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn-back:hover {
+      background-color: var(--secondary-color);
+      color: var(--warning-color);
+      border-color: var(--warning-color);
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      transform: translateY(-50%);
+      color: #adb5bd;
+    }
+
+    .input-with-icon {
+      padding-left: 2.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+
+    .info-badge {
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="edit-container">
+        <h1 class="edit-header">
+          <i class="bi bi-pc-display-horizontal"></i>
+          Редактирование дополнительное устройство
+        </h1>
+
+        <div class="info-badge">
+          <i class="bi bi-info-circle"></i>
+          Редактирование записи ID: <span th:text="${teaitem.idTeaitems}" class="fw-bold"></span>
+        </div>
+
+        <form th:action="@{/edit-teaitem/{id}(id=${teaitem.idTeaitems})}" method="post">
+          <div class="mb-4">
+            <label for="teaitemName" class="form-label">Название дополнительного устройства:</label>
+            <div class="input-group">
+              <i class="bi bi-tag input-icon"></i>
+              <input type="text" id="teaitemName" name="teaitemName" class="form-control input-with-icon"
+                     th:value="${teaitem.teaitemName}" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="categoryId" class="form-label">ID категории:</label>
+            <div class="input-group">
+              <i class="bi bi-diagram-2 input-icon"></i>
+              <input type="number" id="categoryId" name="categoryId" class="form-control input-with-icon"
+                     th:value="${teaitem.categoryId}" required>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-save">
+              <i class="bi bi-save"></i> Сохранить изменения
+            </button>
+            <a href="/admin" class="btn btn-back">
+              <i class="bi bi-arrow-left"></i> Назад
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

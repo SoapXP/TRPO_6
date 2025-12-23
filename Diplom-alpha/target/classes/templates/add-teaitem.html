@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавление оборудования</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #f8f9fc;
+      --accent-color: #2e59d9;
+      --error-color: #e74a3b;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      background-image: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+    }
+
+    .periphery-container {
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem;
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .periphery-header {
+      color: #2c3e50;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #495057;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ced4da;
+      transition: all 0.3s;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+    }
+
+    .btn-add {
+      background-color: var(--primary-color);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-right: 1rem;
+    }
+
+    .btn-add:hover {
+      background-color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-back {
+      border: 1px solid #ced4da;
+      color: #495057;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn-back:hover {
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .alert-error {
+      background-color: #f8d7da;
+      color: var(--error-color);
+      border-color: #f5c6cb;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      transform: translateY(-50%);
+      color: #adb5bd;
+    }
+
+    .input-with-icon {
+      padding-left: 2.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="periphery-container">
+        <h1 class="periphery-header">
+          <i class="bi bi-pc-display"></i>
+          Добавление устройство
+        </h1>
+        <form th:action="@{/add-periphery}" method="post">
+          <div class="mb-4">
+            <label for="teaitemName" class="form-label">Название устройство:</label>
+            <div class="input-group">
+              <i class="bi bi-tag input-icon"></i>
+              <input type="text" id="teaitemName" name="teaitemName" class="form-control input-with-icon"
+                     placeholder="Введите название устройство" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="categoryId" class="form-label">ID категории (По умолчанию 5):</label>
+            <div class="input-group">
+              <i class="bi bi-list-ol input-icon"></i>
+              <input type="number" id="categoryId" name="categoryId" class="form-control input-with-icon"
+                     placeholder="Введите ID категории" required>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-add">
+              <i class="bi bi-plus-circle"></i> Добавить
+            </button>
+            <a href="/admin" class="btn btn-back">
+              <i class="bi bi-arrow-left"></i> Назад
+            </a>
+          </div>
+
+          <div th:if="${error}" class="alert alert-error" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span th:text="${error}"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
